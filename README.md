@@ -3,7 +3,6 @@
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/quantum-computing/)
-[![GitHub](https://img.shields.io/badge/GitHub-dmccreary%2Fquantum--computing-blue?logo=github)](https://github.com/dmccreary/quantum-computing)
 [![Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-DA7857?logo=anthropic)](https://claude.ai/code)
 [![Claude Skills](https://img.shields.io/badge/Uses-Claude%20Skills-DA7857?logo=anthropic)](https://github.com/dmccreary/claude-skills)
 [![p5.js](https://img.shields.io/badge/p5.js-ED225D?logo=p5.js&logoColor=white)](https://p5js.org/)
@@ -20,23 +19,9 @@ This is an interactive intelligent textbook offering **a skeptic's evidence-base
 
 Built using MkDocs Material with 52 interactive MicroSims (p5.js, vis-network, Chart.js, Plotly), a 241-concept learning graph with validated dependency structure, MathJax equations, and a custom AI learning mascot — **Fermi the Ferret** — who guides students through skeptical, evidence-based analysis at every step.
 
+The textbook also includes 18 short narrative stories that dramatize the cognitive biases, career incentives, and institutional dynamics that sustain quantum hype — from the grad student who asked the uncomfortable question to the CISO who spent the migration budget too early.
+
 The textbook is designed for upper-division undergraduates, graduate students, technology investors, and policymakers who need structured, rigorous frameworks for evaluating emergent technology claims. It is not anti-quantum — it is pro-evidence.
-
-## Site Status and Metrics
-
-| Metric | Count |
-|--------|-------|
-| Concepts in Learning Graph | 241 |
-| Chapters | 17 |
-| Markdown Files | 127 |
-| Total Words | ~195,000 |
-| Interactive MicroSims | 52 |
-| Glossary Terms | 241 |
-| FAQ Questions | 99 |
-| Quiz Questions | 680 |
-| Mascot Admonition Poses | 7 |
-
-**Learning Graph Quality**: Valid DAG structure, 0 cycles detected, 0 orphaned nodes, 232 concepts with dependencies.
 
 ## Getting Started
 
@@ -81,13 +66,21 @@ quantum-computing/
 ├── docs/                          # MkDocs source content
 │   ├── chapters/                  # 17 chapter directories
 │   │   └── NN-chapter-name/
-│   │       ├── index.md          # Chapter content
-│   │       ├── quiz.md           # Multiple-choice quiz
+│   │       ├── index.md          # Chapter content with MathJax + admonitions
+│   │       ├── quiz.md           # Multiple-choice quiz (Bloom's Taxonomy aligned)
 │   │       └── references.md     # Curated references
 │   ├── sims/                      # 52 interactive MicroSims
 │   │   └── sim-name/
 │   │       ├── main.html         # Standalone simulation (p5.js, vis-network, etc.)
 │   │       └── index.md          # MkDocs page with iframe embed
+│   ├── stories/                   # 18 short narrative stories
+│   │   └── story-name/
+│   │       └── index.md          # Dramatized case study
+│   ├── appendices/               # Supplementary analyses
+│   │   ├── claims.md             # Chronological catalog of optimistic QC claims
+│   │   ├── breakthroughs-required.md
+│   │   ├── palmer-limit.md       # Palmer's Rational Quantum Mechanics analysis
+│   │   └── palmer-limit-reaction.md  # Community reaction to Palmer's paper
 │   ├── learning-graph/            # 241-concept learning graph
 │   │   ├── learning-graph.json   # vis-network format (nodes + edges)
 │   │   ├── concept-list.md       # Full concept listing
@@ -99,9 +92,10 @@ quantum-computing/
 │   ├── js/
 │   │   └── mathjax.js            # MathJax configuration
 │   ├── glossary.md                # 241 ISO 11179-compliant definitions
-│   ├── faq.md                     # 99 frequently asked questions
-│   ├── appendices/               # Supplementary claim catalogs
+│   ├── faq.md                     # Frequently asked questions
 │   └── course-description.md     # Authoritative source document
+├── plugins/
+│   └── social_override.py        # MkDocs hook for Open Graph metadata
 └── mkdocs.yml                     # Site configuration
 ```
 

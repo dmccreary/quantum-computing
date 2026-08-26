@@ -1024,6 +1024,22 @@ The requirement for discovery of new quantum algorithms that provide significant
 
 Without new algorithms, quantum computing's commercial applicability is limited to a tiny fraction of the computing market, capping the technology's maximum economic value regardless of hardware progress.
 
+#### NISQ
+
+**Noisy Intermediate-Scale Quantum** — a term coined by John Preskill in 2018 for the current era of quantum hardware: devices with roughly 50 to a few thousand physical qubits, too noisy and too small to run fault-tolerant error correction, operating without the protection the threshold theorems require.
+
+NISQ was framed as an interim research program undertaken while error rates remained too high for full error correction — a deliberate retreat from the 1996 threshold theorem's requirements, not a replacement for them. The open question this book returns to repeatedly is whether NISQ devices can demonstrate genuine computational advantage on any commercially relevant problem, or whether the same noise that keeps them classically simulable also keeps them commercially irrelevant. See also: [Hagar's "The NISQ Trap"](./appendices/hagar-nisq-trap.md), which argues the two are structurally the same constraint.
+
+**Example:** Google's Willow chip and IBM's Eagle and Condor processors are all NISQ devices — impressive engineering achievements that still fall short of the error rates needed for fault-tolerant, error-corrected computation.
+
+#### NISQA
+
+Short for **NISQ-era Quantum Advantage** (QA = Quantum Advantage) — a claim that a Noisy Intermediate-Scale Quantum device has beaten classical computation on some task, as distinct from fault-tolerant quantum advantage demonstrated on error-corrected hardware.
+
+NISQA claims are narrower than headlines suggest. They are typically confined to a specific, curated task — a sampling distribution, a physics measurement, a benchmark circuit — chosen because it sits in the narrow band of circuit-space current hardware can survive. Hagar's structural critique (see [Hagar's "The NISQ Trap"](./appendices/hagar-nisq-trap.md)) argues this is not incidental: the same noise properties that let a NISQA claim be run reliably tend to be the properties that let classical algorithms simulate it efficiently, which is why most NISQA results have been matched or overturned by improved classical algorithms within about eighteen months. A NISQA claim is not the same thing as evidence that quantum computers can solve commercially relevant problems faster than classical ones.
+
+**Example:** Google's 2019 random circuit sampling claim and its 2025 Quantum Echoes (OTOC) result are both NISQA claims — genuine results on real noisy hardware, but neither is fault-tolerant quantum advantage on a problem with commercial value.
+
 #### NIST Already Has Standards
 
 The U.S. National Institute of Standards and Technology finalized its first set of post-quantum cryptographic standards (FIPS 203, 204, 205) in August 2024, providing government-endorsed quantum-resistant algorithms.
