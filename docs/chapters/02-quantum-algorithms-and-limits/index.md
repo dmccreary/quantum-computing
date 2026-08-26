@@ -362,7 +362,7 @@ This task is computationally hard for classical computers because simulating a r
 
 The benchmark was chosen precisely *because* it is hard to simulate classically, not because the answer is useful. This is the defining characteristic of a contrived benchmark.
 
-[Read the Details of the Random Circuit Sampling MicroSim Chart with References](../../sims/supremacy-gap-timeline)
+[Read the Details of the Random Circuit Sampling MicroSim Chart with References](../../sims/supremacy-gap-timeline/index.md)
 
 !!! example "A Simple Analogy"
     Imagine someone builds an expensive machine that can generate truly random
