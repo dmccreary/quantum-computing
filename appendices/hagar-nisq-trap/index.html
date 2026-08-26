@@ -1,0 +1,1634 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quantum Computing: A skeptic's guide to why quantum computing may never be economically viable. An interactive intelligent textbook examining the physics barriers, economic realities, and cognitive biases behind quantum computing investment.">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/quantum-computing/appendices/hagar-nisq-trap/">
+      
+      
+        <link rel="prev" href="../microsoft-rebuttal/">
+      
+      
+        <link rel="next" href="../../learning-graph/">
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.12">
+    
+    
+      
+        <title>Hagar: The NISQ Trap - Quantum Computing</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.2afb09e1.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-M786HVKV6R"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-M786HVKV6R",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-M786HVKV6R",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+      
+        <meta  property="og:type"  content="website" >
+      
+        <meta  property="og:title"  content="Hagar: The NISQ Trap - Quantum Computing" >
+      
+        <meta  property="og:description"  content="Quantum Computing: A skeptic's guide to why quantum computing may never be economically viable. An interactive intelligent textbook examining the physics barriers, economic realities, and cognitive biases behind quantum computing investment." >
+      
+        <meta  property="og:image"  content="https://dmccreary.github.io/quantum-computing/assets/images/social/appendices/hagar-nisq-trap.png" >
+      
+        <meta  property="og:image:type"  content="image/png" >
+      
+        <meta  property="og:image:width"  content="1200" >
+      
+        <meta  property="og:image:height"  content="630" >
+      
+        <meta  property="og:url"  content="https://dmccreary.github.io/quantum-computing/appendices/hagar-nisq-trap/" >
+      
+        <meta  name="twitter:card"  content="summary_large_image" >
+      
+        <meta  name="twitter:title"  content="Hagar: The NISQ Trap - Quantum Computing" >
+      
+        <meta  name="twitter:description"  content="Quantum Computing: A skeptic's guide to why quantum computing may never be economically viable. An interactive intelligent textbook examining the physics barriers, economic realities, and cognitive biases behind quantum computing investment." >
+      
+        <meta  name="twitter:image"  content="https://dmccreary.github.io/quantum-computing/assets/images/social/appendices/hagar-nisq-trap.png" >
+      
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#analysis-hagars-the-nisq-trap" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Quantum Computing" class="md-header__button md-logo" aria-label="Quantum Computing" data-md-component="logo">
+      
+  <img src="../../img/fermi-192.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Quantum Computing
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hagar: The NISQ Trap
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/quantum-computing" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Quantum Computing" class="md-nav__button md-logo" aria-label="Quantum Computing" data-md-component="logo">
+      
+  <img src="../../img/fermi-192.png" alt="logo">
+
+    </a>
+    Quantum Computing
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/quantum-computing" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    About
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Course Description
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../chapters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Chapters
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    MicroSims
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../stories/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Stories
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../posters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Posters
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    Appendices
+    
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            Appendices
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../claims/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Appendix A - Claims
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../breakthroughs-required/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Appendix B - Breakthroughs Required
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../google-quantum-echo-paper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Google Quantum Echoes Paper Analysis
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../palmer-limit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Palmer's Rational Quantum Mechanics
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../palmer-limit-reaction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Palmer Reaction - Community Response
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dyakonov-book/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Dyakonov: Will We Ever Have a Quantum Computer?
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../microsoft-rebuttal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Microsoft Majorana 2 Nature Critique
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Hagar: The NISQ Trap
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Hagar: The NISQ Trap
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-passage" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Passage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-paper-argues" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Paper Argues
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-six-theoretical-results-20242026" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Six Theoretical Results (2024–2026)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demonstration-vs-advantage-why-the-distinction-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Demonstration vs. Advantage: Why the Distinction Matters
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-one-exception-googles-quantum-echoes-otoc-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      The One Exception: Google's Quantum Echoes / OTOC Experiment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pushback-scott-aaronsons-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Pushback: Scott Aaronson's Response
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relevance-to-this-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      Relevance to This Course
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credibility-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Credibility Assessment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Learning Graph
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../prompts/index.md" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Sample Prompts
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Glossary
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    FAQ
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    License
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Contact
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-passage" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Passage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-paper-argues" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Paper Argues
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-six-theoretical-results-20242026" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Six Theoretical Results (2024–2026)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#demonstration-vs-advantage-why-the-distinction-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Demonstration vs. Advantage: Why the Distinction Matters
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-one-exception-googles-quantum-echoes-otoc-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      The One Exception: Google's Quantum Echoes / OTOC Experiment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-pushback-scott-aaronsons-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Pushback: Scott Aaronson's Response
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relevance-to-this-course" class="md-nav__link">
+    <span class="md-ellipsis">
+      Relevance to This Course
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#credibility-assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Credibility Assessment
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/dmccreary/quantum-computing/edit/master/docs/appendices/hagar-nisq-trap.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="analysis-hagars-the-nisq-trap">Analysis: Hagar's "The NISQ Trap"</h1>
+<p><strong>Paper:</strong> "The NISQ Trap: Eight Years of Demonstrations the Hardware Was Built to Lose"
+<strong>Author:</strong> Amit Hagar, Department of History and Philosophy of Science and Medicine, Indiana University, Bloomington
+<strong>arXiv:</strong> <a href="https://arxiv.org/abs/2607.07530">2607.07530v3</a> (submitted July 2026)
+<strong>Subject:</strong> Quantum Physics (quant-ph)</p>
+<p><em>See also: <a href="../google-quantum-echo-paper/">Google Quantum Echoes Paper Analysis</a>, <a href="../palmer-limit/">Palmer's Rational Quantum Mechanics</a></em></p>
+<hr />
+<h2 id="the-passage">The Passage</h2>
+<p>The following excerpt is reproduced from the paper because it states, in a single paragraph, one of the sharpest distinctions in the entire quantum advantage debate — the difference between a hardware demonstration and a computational one:</p>
+<blockquote>
+<p>Second, the role of demonstration in the field requires reconsideration. A demonstration that a hardware can run a circuit, and that the circuit produces an observable matching a known answer, is a demonstration of competent diagnostic engineering. The press cycle of the past several years has conflated such results with computational advantage, and the conflation has been productive of funding without being productive of the matter of fact under investigation. Distinguishing the two locates the engineering within a programme whose ultimate test is the construction of machines capable of running circuits the simulability theorems do not reach.</p>
+<p>— Hagar, arXiv:2607.07530</p>
+</blockquote>
+<hr />
+<h2 id="what-the-paper-argues">What the Paper Argues</h2>
+<p>Hagar's central claim: with a single clear exception, <strong>every NISQ-era flagship "quantum advantage" demonstration has, within eighteen months of its announcement, been classically reproduced, shown to rest on classically tractable structure, or closed by a simulability theorem.</strong></p>
+<p>The paper covers eight years of announcements — random circuit sampling, BosonSampling, and related sampling-based supremacy claims — and argues that this is not a string of bad luck but a <strong>structural pattern</strong>. NISQ hardware can only maintain sufficient fidelity in a narrow region of circuit-space, and that same region — low effective depth, strong algebraic structure, geometric locality — is precisely the region where classical algorithms compress and simulate efficiently. The hardware and the classical simulator are, in Hagar's phrase, "responding to the same property of the circuit." The regime a NISQ device can survive is, almost by construction, the regime a classical computer can already handle.</p>
+<p>Hagar frames the NISQ era itself as a <strong>1998 retreat</strong> from the unmet conditions of the 1996 fault-tolerance threshold theorems — an interim research program adopted while error rates remained too high for full error correction. Eight years later, he argues, the retreat has produced a closed loop rather than a path forward.</p>
+<hr />
+<h2 id="the-six-theoretical-results-20242026">The Six Theoretical Results (2024–2026)</h2>
+<p>The paper's argument rests on six specific results published between 2024 and April 2026, each showing that noisy circuits in a particular regime admit efficient classical simulation:</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mele et al. (2024)</td>
+<td>Under standard local-noise models above a constant rate, any quantum circuit's noisy output converges to that of a circuit of only logarithmic effective depth</td>
+</tr>
+<tr>
+<td>Nelson, Rajakumar &amp; Gullans (2025)</td>
+<td>Tightens these bounds under the geometric locality constraints present in superconducting and trapped-ion architectures</td>
+</tr>
+<tr>
+<td>Zhang et al. (2025)</td>
+<td>Shows classical simulability of noisy circuits in quasi-polynomial time under approximate Markovianity</td>
+</tr>
+<tr>
+<td>Upreti et al. (2025)</td>
+<td>Shows non-Gaussianity in bosonic (photonic) circuits accelerates classical attack once realistic noise is present</td>
+</tr>
+<tr>
+<td>Oh et al. (2024)</td>
+<td>Shows classical simulability of constant-depth linear-optical circuits with noise, via percolation methods</td>
+</tr>
+<tr>
+<td>Lee et al. (2025)</td>
+<td>Shows classical simulation is enabled by exponential decay of correlations in noisy random circuits</td>
+</tr>
+</tbody>
+</table>
+<p>The unifying claim is not that any one result kills any one experiment — it is that the <em>same physical features that let a noisy device run reliably</em> are, across every hardware modality tried so far, <em>the same features a classical algorithm can exploit.</em></p>
+<hr />
+<h2 id="demonstration-vs-advantage-why-the-distinction-matters">Demonstration vs. Advantage: Why the Distinction Matters</h2>
+<p>The quoted passage draws a line this course returns to repeatedly: running hardware successfully is not the same as beating a classical computer at something that matters.</p>
+<p>A circuit that produces "an observable matching a known answer" tells you the qubits, gates, and readout electronics work — that is real, valuable engineering. It does not, by itself, tell you that no classical computer could have produced the same answer faster. Hagar's complaint is that the press cycle has treated the first kind of success as though it were automatically evidence of the second, and that this conflation has been "productive of funding without being productive of the matter of fact under investigation" — a formulation Fermi would appreciate: the incentive structure has decoupled from the empirical question it is nominally funded to answer.</p>
+<hr />
+<h2 id="the-one-exception-googles-quantum-echoes-otoc-experiment">The One Exception: Google's Quantum Echoes / OTOC Experiment</h2>
+<p>Hagar explicitly identifies Google's 2025 Quantum Echoes (OTOC) result — analyzed in this book's <a href="../google-quantum-echo-paper/">Google Quantum Echoes Paper Analysis</a> — as "the one demonstration of the period that stands neither reproduced nor closed by theorem." But he does not treat it as a clean win for the advantage claim either. He notes that the reported observable depended on a global rescaling factor obtained through error mitigation, that classical validity was checked only up to 40 qubits while the advantage claim was made at 65, and that classical heuristics discussed in the paper's own supplementary material complicate the headline result. This lines up closely with the caveats already identified in this book's independent review of that paper — the extrapolation past the verified 40-qubit boundary is the same gap both analyses flag.</p>
+<hr />
+<h2 id="the-pushback-scott-aaronsons-response">The Pushback: Scott Aaronson's Response</h2>
+<p>Scott Aaronson responded to Hagar's preprint on his blog, <em>Shtetl-Optimized</em>, in a post titled <a href="https://scottaaronson.blog/?p=9949">"NISQ and quantum supremacy did not fail."</a> His argument is narrower than a wholesale rejection of Hagar's thesis, and worth separating into its parts:</p>
+<ul>
+<li>He agrees the thesis Hagar defends — that NISQ-era quantum supremacy has "failed" — is "surprisingly widely shared," and treats the paper as worth engaging seriously rather than dismissing.</li>
+<li>He argues that sampling-based demonstrations specifically — Random Circuit Sampling and BosonSampling — passed a threshold roughly two years before Hagar's preprint after which, absent a further classical breakthrough, they clearly exceed what any existing classical computer can simulate.</li>
+<li>He directly disputes one of Hagar's supporting citations: an October 2025 paper on classical simulation of noisy random circuits. Aaronson argues that algorithm still requires time exponential in circuit depth, and that simulating the deep, roughly 100-qubit random circuits Google and Quantinuum have since run experimentally remains, in his assessment, "pretty hopeless" for current classical methods.</li>
+</ul>
+<p>The disagreement, in other words, is not about whether the diagnostic-engineering-versus-advantage distinction is real — both sides accept it — but about whether the <em>specific</em> classical results Hagar cites actually close the gap for the <em>specific</em> deep random-circuit experiments run most recently. That is an empirically resolvable dispute, not a philosophical one, and it is likely to keep moving in both directions as new classical algorithms and new hardware runs are published.</p>
+<hr />
+<h2 id="relevance-to-this-course">Relevance to This Course</h2>
+<p>Hagar's paper matters to this book for a reason distinct from Palmer's or Dyakonov's arguments: it is not a claim about a hard physical ceiling on qubit count, and it is not an argument that quantum mechanics itself needs revision. It is a <strong>historiographic and epistemological</strong> claim about how a field has interpreted its own results — made by a historian and philosopher of science rather than a physicist, which is itself worth noting when weighing the argument.</p>
+<p>The core mechanism Hagar identifies — that the noise regime a device can survive and the regime a classical algorithm can compress are not independent, but are shaped by the same circuit properties — gives a <em>structural</em> explanation for a pattern this book documents elsewhere: quantum advantage claims that get walked back by improved classical algorithms within roughly a year or two (see the 2019 random circuit sampling episode discussed in the <a href="../google-quantum-echo-paper/">Google Quantum Echoes Paper Analysis</a>). If Hagar is right, that pattern is not coincidence or bad luck across a series of unrelated announcements — it is close to a structural feature of running quantum algorithms on unprotected hardware.</p>
+<p>The burden-of-proof framing in Hagar's conclusion is worth stating plainly for investors and policymakers: after roughly thirty announced "advantage-class" results without one that has held up beyond eighteen months (Google's OTOC result being the still-contested exception), the burden falls on NISQ proponents to produce a result that survives contact with the next simulability theorem — not on skeptics to prove none can.</p>
+<hr />
+<h2 id="credibility-assessment">Credibility Assessment</h2>
+<p><strong>Overall rating: 7 / 10 — A well-sourced structural argument, contested at the margins by working complexity theorists.</strong></p>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Draws on six specific, citable 2024–2026 theoretical results rather than general skepticism, making the central claim falsifiable in principle.</li>
+<li>Correctly identifies and names a conflation — hardware demonstration versus computational advantage — that recurs throughout this book's case studies.</li>
+<li>Engages directly and specifically with the strongest counterexample (Google's OTOC result) rather than ignoring it.</li>
+<li>Prompted a substantive, specific rebuttal from Scott Aaronson, one of the field's most rigorous voices — a sign the argument was taken seriously rather than dismissed.</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>Authored by a philosopher of science rather than a complexity theorist; Aaronson's rebuttal suggests at least one supporting citation (the October 2025 simulation result) may be read too strongly.</li>
+<li>The "eighteen months" pattern, while striking, is drawn retrospectively from a small number of flagship announcements — a pattern of this size is suggestive rather than statistically decisive.</li>
+<li>As with any argument in an actively moving field, both the classical-simulation results and the hardware results it rests on are subject to revision within the same eighteen-month window the paper itself highlights.</li>
+</ul>
+<p>The paper does not need to be the final word to be useful. It supplies precise vocabulary — "diagnostic engineering" versus "computational advantage" — for a distinction investors and journalists routinely collapse, and it does so with citations specific enough that the claim can be checked rather than merely asserted.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2607.07530">The NISQ Trap: Eight Years of Demonstrations the Hardware Was Built to Lose — arXiv:2607.07530</a></li>
+<li><a href="https://arxiv.org/html/2607.07530v3">Full text (HTML), arXiv:2607.07530v3</a></li>
+<li><a href="https://scottaaronson.blog/?p=9949">NISQ and quantum supremacy did not fail — Scott Aaronson, Shtetl-Optimized</a></li>
+<li><a href="https://www.alphaxiv.org/abs/2607.07530">alphaXiv discussion page for arXiv:2607.07530</a></li>
+<li><a href="https://scirate.com/arxiv/2607.07530">Scirate listing for arXiv:2607.07530</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../microsoft-rebuttal/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Microsoft Majorana 2 Nature Critique">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Microsoft Majorana 2 Nature Critique
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../learning-graph/" class="md-footer__link md-footer__link--next" aria-label="Next: Introduction">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Introduction
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "toc.follow", "navigation.top", "navigation.footer", "content.action.edit"], "search": "../../assets/javascripts/workers/search.f8cc74c7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c8b220af.min.js"></script>
+      
+        <script src="../../js/extra.js"></script>
+      
+        <script src="../../js/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
