@@ -1,7 +1,9 @@
 ---
 title: List of MicroSims for Quantum Computing
 description: A list of all 51 interactive MicroSims used in A Skeptic's Guide to Quantum Computing
-image: /sims/index-screen-image.png
+image: sims/index-screen-image.png
+social:
+  cards: false
 og:image: /sims/index-screen-image.png
 hide:
     - toc

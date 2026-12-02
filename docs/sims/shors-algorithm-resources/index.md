@@ -1,7 +1,9 @@
 ---
-title: Shor's Algorithm: Resource Requirements
+title: "Shor's Algorithm: Resource Requirements"
 description: This MicroSim visualizes the staggering hardware resources required to run Shor's algorithm for breaking RSA encryption at various key sizes. By adjusting the RSA key size slider, you can see how the
-image: /sims/shors-algorithm-resources/shors-algorithm-resources.png
+image: sims/shors-algorithm-resources/shors-algorithm-resources.png
+social:
+  cards: false
 og:image: /sims/shors-algorithm-resources/shors-algorithm-resources.png
 ---
 # Shor's Algorithm: Resource Requirements

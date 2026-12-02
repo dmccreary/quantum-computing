@@ -1,7 +1,9 @@
 ---
-title: Error Rate Gap: Quantum vs. Classical
+title: "Error Rate Gap: Quantum vs. Classical"
 description: This MicroSim visualizes the enormous gap between current quantum computing error rates and the error rates achieved by classical hardware. A vertical logarithmic scale spanning twenty orders of
-image: /sims/error-rate-gap/error-rate-gap.png
+image: sims/error-rate-gap/error-rate-gap.png
+social:
+  cards: false
 og:image: /sims/error-rate-gap/error-rate-gap.png
 ---
 # Error Rate Gap: Quantum vs. Classical

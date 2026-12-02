@@ -1,7 +1,9 @@
 ---
 title: Quantum Computing - A Skeptic's Guide
 description: An interactive intelligent textbook about quantum computing and why it may never be economically practical.
-image: /img/cover.png
+image: img/cover.png
+social:
+  cards: false
 og:image: /img/cover.png
 toc:
     - hide

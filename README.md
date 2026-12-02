@@ -41,9 +41,17 @@ git checkout main
 
 ### Build and Serve Locally
 
+This site builds with both MkDocs and [Zensical](https://zensical.org/)
+(the Rust-based successor to MkDocs from the Material for MkDocs team),
+from the same `mkdocs.yml`:
+
 ```bash
-# Validate configuration and build
-mkdocs build
+# Day-to-day build/serve (faster) -- use the `zensical` conda env
+zensical build -s
+zensical serve
+
+# Authoritative check -- still catches nav/link issues Zensical doesn't flag yet
+mkdocs build --strict
 
 # Serve with live reload (run in a separate terminal)
 mkdocs serve
@@ -53,11 +61,11 @@ Open your browser to `http://localhost:8000/quantum-computing/`
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy
-```
-
-This builds the site and pushes the output to the `gh-pages` branch.
+Deployment is automatic: a GitHub Actions workflow
+(`.github/workflows/docs.yml`) builds the site with `zensical build --clean`
+and publishes it via GitHub Pages on every push to `main`. There is no
+`gh-pages` branch and no manual deploy step -- `mkdocs gh-deploy` is no
+longer used and has no Zensical equivalent.
 
 ## Repository Structure
 
@@ -94,8 +102,10 @@ quantum-computing/
 │   ├── glossary.md                # 241 ISO 11179-compliant definitions
 │   ├── faq.md                     # Frequently asked questions
 │   └── course-description.md     # Authoritative source document
-├── plugins/
-│   └── social_override.py        # MkDocs hook for Open Graph metadata
+├── overrides/
+│   └── main.html                  # Theme override for Open Graph metadata
+├── hooks/
+│   └── mkdocs_serve_warning.py    # Warns when `mkdocs serve` is used instead of `zensical serve`
 └── mkdocs.yml                     # Site configuration
 ```
 

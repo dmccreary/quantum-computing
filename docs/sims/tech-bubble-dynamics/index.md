@@ -1,7 +1,9 @@
 ---
 title: Technology Bubble Dynamics
 description: This interactive causal loop diagram models the feedback loops that drive technology bubble formation and collapse, with specific examples drawn from quantum computing investment. Each node
-image: /sims/tech-bubble-dynamics/tech-bubble-dynamics.png
+image: sims/tech-bubble-dynamics/tech-bubble-dynamics.png
+social:
+  cards: false
 og:image: /sims/tech-bubble-dynamics/tech-bubble-dynamics.png
 ---
 # Technology Bubble Dynamics

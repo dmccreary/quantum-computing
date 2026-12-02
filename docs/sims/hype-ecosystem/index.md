@@ -1,7 +1,9 @@
 ---
 title: The Hype Ecosystem
 description: This interactive network graph maps the self-reinforcing ecosystem that sustains quantum computing hype. Each node represents an actor -- researchers, media, investors, consultants, government
-image: /sims/hype-ecosystem/hype-ecosystem.png
+image: sims/hype-ecosystem/hype-ecosystem.png
+social:
+  cards: false
 og:image: /sims/hype-ecosystem/hype-ecosystem.png
 ---
 # The Hype Ecosystem

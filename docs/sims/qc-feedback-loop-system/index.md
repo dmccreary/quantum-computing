@@ -1,7 +1,9 @@
 ---
 title: Complete QC Feedback Loop System
 description: This interactive causal loop diagram maps the complete system of reinforcing and balancing feedback loops that drive quantum computing investment. Understanding these loops is essential for analyzing
-image: /sims/qc-feedback-loop-system/qc-feedback-loop-system.png
+image: sims/qc-feedback-loop-system/qc-feedback-loop-system.png
+social:
+  cards: false
 og:image: /sims/qc-feedback-loop-system/qc-feedback-loop-system.png
 ---
 # Complete QC Feedback Loop System

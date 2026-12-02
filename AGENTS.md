@@ -197,11 +197,20 @@ Each mascot admonition uses a custom CSS type and includes an inline image in th
 
 ## Build Process
 
-Use `mkdocs build` to check the `mkdocs.yml` file is valid.
+This site builds with both MkDocs and Zensical (the Rust-based successor to
+MkDocs from the Material team) from the same `mkdocs.yml`. Use `zensical
+build -s` for a quick everyday check, but `mkdocs build --strict` remains
+the authoritative one — it still catches nav/link breaks Zensical doesn't
+flag yet.
 
-Use `mkdocs gh-deploy` to publish the website to GitHub pages.
-
-Assume the user is running `mkdocs serve` in a separate shell.
+Deployment is automatic via GitHub Actions (`.github/workflows/docs.yml`)
+on every push to `main`, which builds with `zensical build --clean` and
+publishes through GitHub Pages. Never run `mkdocs gh-deploy` — it has no
+Zensical equivalent and no longer reflects how this site deploys. Never
+start or kill `mkdocs serve` or `zensical serve`; assume the user is
+running one of them in a separate shell. `hooks/mkdocs_serve_warning.py`
+warns anyone who runs `mkdocs serve` by mistake during the MkDocs/Zensical
+transition period.
 
 ## Configuration (`mkdocs.yml`)
 
@@ -209,7 +218,15 @@ Key settings:
 - Theme: MkDocs Material, primary color `indigo`, accent `orange`
 - No `navigation.tabs` — this book uses side navigation only (never add `navigation.tabs`)
 - Math: MathJax via external CDN + `docs/js/mathjax.js`
-- `watch: [docs, mkdocs.yml]` for live reload
+- No `watch:` block — both MkDocs and Zensical already watch `docs/` and
+  `mkdocs.yml` natively; don't re-add one for just those two paths
+- `theme.variant: classic` and `theme.custom_dir: overrides` — `overrides/main.html`
+  carries the per-page Open Graph/Twitter meta tags (driven by a page's
+  `image:` frontmatter) that used to live in `plugins/social_override.py`,
+  a `hooks:`-based script with no Zensical equivalent
+- `exclude_docs:` keeps scratch/dev-only files (image prompts, `TODO.md`/`.txt`,
+  story-idea brainstorms, the `sims/TODO/` and `learning-graph/logs/`
+  directories) out of the built site on both builders
 
 ## Learning Graph Data (`docs/learning-graph/`)
 

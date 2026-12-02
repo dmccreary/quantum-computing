@@ -1,7 +1,9 @@
 ---
 title: Breakthrough Dependencies Map
 description: This interactive visualization shows the ten breakthroughs required before quantum computing can become commercially viable. Each node represents a breakthrough area, with sliders to adjust estimated
-image: /sims/breakthrough-dependencies/breakthrough-dependencies.png
+image: sims/breakthrough-dependencies/breakthrough-dependencies.png
+social:
+  cards: false
 og:image: /sims/breakthrough-dependencies/breakthrough-dependencies.png
 ---
 # Breakthrough Dependencies Map

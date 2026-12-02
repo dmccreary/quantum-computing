@@ -2,6 +2,8 @@
 title: Fermi the Ferret Mascot Test
 description: This test page shows all mascot images as well as the admonition styles for our pedagogical agent, Fermi the Ferret.
 image: img/mascot/welcome.png
+social:
+  cards: false
 og:image: img/mascot/welcome.png
 ---
 # Fermi the Ferret - Mascot Test

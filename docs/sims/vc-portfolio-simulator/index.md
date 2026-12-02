@@ -1,7 +1,9 @@
 ---
-title: VC Portfolio Simulator: QC vs. Classical
+title: "VC Portfolio Simulator: QC vs. Classical"
 description: This MicroSim runs 1,000 Monte Carlo trials to compare the expected returns of a venture capital portfolio invested in quantum computing startups versus classical technology startups. Each trial
-image: /sims/vc-portfolio-simulator/vc-portfolio-simulator.png
+image: sims/vc-portfolio-simulator/vc-portfolio-simulator.png
+social:
+  cards: false
 og:image: /sims/vc-portfolio-simulator/vc-portfolio-simulator.png
 ---
 # VC Portfolio Simulator: QC vs. Classical

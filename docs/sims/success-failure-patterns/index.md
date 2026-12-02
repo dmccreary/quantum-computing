@@ -1,7 +1,9 @@
 ---
 title: Success vs. Failure Patterns
 description: This grouped horizontal bar chart compares quantum computing against the average profiles of historically successful and failed technology predictions across six key criteria. Hover over any bar to
-image: /sims/success-failure-patterns/success-failure-patterns.png
+image: sims/success-failure-patterns/success-failure-patterns.png
+social:
+  cards: false
 og:image: /sims/success-failure-patterns/success-failure-patterns.png
 ---
 # Success vs. Failure Patterns

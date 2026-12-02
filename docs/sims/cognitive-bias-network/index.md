@@ -1,7 +1,9 @@
 ---
 title: Cognitive Bias Network
 description: This interactive network graph shows how cognitive biases reinforce each other in quantum computing investment decisions. Each node represents a distinct cognitive bias, and directed edges show how
-image: /sims/cognitive-bias-network/cognitive-bias-network.png
+image: sims/cognitive-bias-network/cognitive-bias-network.png
+social:
+  cards: false
 og:image: /sims/cognitive-bias-network/cognitive-bias-network.png
 ---
 # Cognitive Bias Network
