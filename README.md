@@ -2,6 +2,7 @@
 
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/quantum-computing/)
 [![Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-DA7857?logo=anthropic)](https://claude.ai/code)
 [![Claude Skills](https://img.shields.io/badge/Uses-Claude%20Skills-DA7857?logo=anthropic)](https://github.com/dmccreary/ibook-skills)
@@ -17,7 +18,7 @@ Visit the interactive textbook at: [https://dmccreary.github.io/quantum-computin
 
 This is an interactive intelligent textbook offering **a skeptic's evidence-based guide to why quantum computing may never be economically viable**. It examines quantum computing through the lens of physics constraints, hardware realities, investment risk, cognitive bias, and the sociology of technology hype. The course spans 17 chapters covering everything from the fundamentals of quantum algorithms and hardware platforms to systems thinking, historical parallels, and frameworks for critical technology assessment.
 
-Built using MkDocs Material with 52 interactive MicroSims (p5.js, vis-network, Chart.js, Plotly), a 241-concept learning graph with validated dependency structure, MathJax equations, and a custom AI learning mascot — **Fermi the Ferret** — who guides students through skeptical, evidence-based analysis at every step.
+Built using MkDocs Material, which also builds with [Zensical](https://zensical.org/) (the Rust-based successor to MkDocs from the same team), with 52 interactive MicroSims (p5.js, vis-network, Chart.js, Plotly), a 241-concept learning graph with validated dependency structure, MathJax equations, and a custom AI learning mascot — **Fermi the Ferret** — who guides students through skeptical, evidence-based analysis at every step.
 
 The textbook also includes 18 short narrative stories that dramatize the cognitive biases, career incentives, and institutional dynamics that sustain quantum hype — from the grad student who asked the uncomfortable question to the CISO who spent the migration budget too early.
 
@@ -28,7 +29,8 @@ The textbook is designed for upper-division undergraduates, graduate students, t
 ### Prerequisites
 
 ```bash
-pip install mkdocs mkdocs-material
+pip install mkdocs mkdocs-material   # the established builder
+pip install zensical                 # the new one
 ```
 
 ### Clone the Repository
@@ -130,6 +132,7 @@ See [license.md](docs/license.md) for full details.
 
 - **[MkDocs](https://www.mkdocs.org/)** — Static site generator for project documentation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** — Responsive theme
+- **[Zensical](https://zensical.org)** — the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[p5.js](https://p5js.org/)** — Creative coding library (NYU ITP)
 - **[vis-network](https://visjs.org/)** — Network graph visualization
 - **[Chart.js](https://www.chartjs.org/)** — Canvas-based charting
